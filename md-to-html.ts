@@ -181,9 +181,9 @@ body {
   color: var(--text);
   position: relative;
 }
-body > h1::before,
-body > h2::before,
-body > h3::before {
+:is(body, section) > h1::before,
+:is(body, section) > h2::before,
+:is(body, section) > h3::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' height='28' viewBox='0 0 28 20' width='28' %3E%3Cpath fill='${pageBackground.replace(
     /^#/,
     "%23",
@@ -200,7 +200,7 @@ body > h3::before {
   position: absolute;
   top: 0;
 }
-body > h1:first-of-type::before {
+:is(body, section) > h1:first-of-type::before {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' height='28' viewBox='0 0 28 20' width='28' %3E%3Cpath fill='${pageBackground.replace(
     /^#/,
     "%23",
@@ -215,7 +215,7 @@ body > h1:first-of-type::before {
   background-position: center;
   background-repeat: no-repeat;
 }
-body > h2::before {
+:is(body, section) > h2::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' height='28' viewBox='0 0 28 20' width='28' %3E%3Cpath fill='${pageBackground.replace(
     /^#/,
     "%23",
@@ -239,6 +239,26 @@ body::before {
 }
 body:has(h1)::before {
   top: 22px;
+}
+@media print {
+  body > section {
+    break-inside: avoid;
+  }
+  section:has(> h2:first-child) {
+    padding-top: 2rem;
+  }
+  section:has(> h3:first-child) {
+    padding-top: 1rem;
+  }
+  section:has(> :is(h4, h5, h6):first-child) {
+    padding-top: 0.72rem;
+  }
+  section > :first-child {
+    margin-top: 0;
+  }
+  body:has(> section)::before {
+    display: none;
+  }
 }
 @media not print {
   body:has(h1)::before {
