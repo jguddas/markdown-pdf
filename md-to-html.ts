@@ -16,22 +16,22 @@ type SVGProps = Record<string, string | number>;
 type IconNodeChild = readonly [tag: string, attrs: SVGProps];
 
 const mappedIcons: Record<string, IconNodeChild[]> = {
-  projects: icons.BookMarked[2]!,
-  "open-source": icons.BookMarked[2]!,
-  skills: icons.Wrench[2]!,
-  final: icons.Goal[2]!,
-  lighthouse: icons.Siren[2]!,
-  requirement: icons.Package[2]!,
-  display: icons.MonitorCheck[2]!,
-  setup: icons.Rocket[2]!,
-  features: icons.Rocket[2]!,
-  usage: icons.CirclePlay[2]!,
-  experience: icons.Rocket[2]!,
-  education: icons.School[2]!,
-  success: icons.Zap[2]!,
-  improve: icons.BrainCircuit[2]!,
-  language: icons.Languages[2]!,
-  summary: icons.CircleUserRound[2]!,
+  projects: icons.BookMarked,
+  "open-source": icons.BookMarked,
+  skills: icons.Wrench,
+  final: icons.Goal,
+  lighthouse: icons.Siren,
+  requirement: icons.Package,
+  display: icons.MonitorCheck,
+  setup: icons.Rocket,
+  features: icons.Rocket,
+  usage: icons.CirclePlay,
+  experience: icons.Rocket,
+  education: icons.School,
+  success: icons.Zap,
+  improve: icons.BrainCircuit,
+  language: icons.Languages,
+  summary: icons.CircleUserRound,
   clean: [
     ["path", { d: "m13 11 9-9" }],
     [
@@ -49,6 +49,7 @@ export const mdToHtml = (
   md: string,
   options: {
     title: string;
+    fontImports?: string;
     accent?: string;
     text?: string;
     textDimmed?: string;
@@ -115,10 +116,12 @@ background-repeat: no-repeat;
 transform: translate(0, 2px);
     `.trim();
   }
-  const style = `
+  const fontImports = options.fontImports ?? `
 @import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;800;900&display=swap");
 @import url("https://fonts.googleapis.com/css?family=Inter:400,400i,500,500i,600,600i,700,700i,800,800i&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap");
+`;
+  const style = `${fontImports}
 :root {
   --screen-zoom: 1;
   --accent: ${accent};

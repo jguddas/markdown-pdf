@@ -21,6 +21,12 @@ node --import tsx/esm md-to-pdf.ts input.md output.pdf
 node --import tsx/esm md-to-html.ts input.md output.html
 ```
 
+### Live preview
+
+```sh
+pnpm preview input.md output.pdf
+```
+
 ## Features
 
 ### Intelligently split pages at headings
