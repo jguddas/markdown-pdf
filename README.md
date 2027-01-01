@@ -5,13 +5,13 @@ Convert markdown files to PDF or HTML.
 ## Requirements
 
 - https://nodejs.org
-- https://www.princexml.com
-- https://poppler.freedesktop.org
+- [Prince](https://www.princexml.com/) for PDF rendering
+- [uv](https://docs.astral.sh/uv/) for PDF annotation cleanup
 
 ### Check that the binaries can be found
 
 ```sh
-which node prince pdfunite pdfinfo
+which node prince uv
 ```
 
 ## Usage

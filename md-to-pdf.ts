@@ -16,20 +16,17 @@ async function render(markdown: string, destination: string) {
     const pdf = join(tmpDir, "output.pdf");
     const report = execFileSync(
       "prince",
-      [
-        "--pdf-profile=PDF/UA-1",
-        "--script",
-        fileURLToPath(new URL("./paginate.js", import.meta.url)),
-        "-",
-        "-o",
-        pdf,
-      ],
+      ["--pdf-profile=PDF/UA-1", "--script",
+        fileURLToPath(new URL("./paginate.js", import.meta.url)), "-", "-o", pdf],
       { input: html, encoding: "utf8" },
     );
     if (!report.includes("Sections fit")) {
       throw new Error(report || "Could not verify section pagination");
     }
-    renameSync(pdf, destination);
+    const clean = join(tmpDir, "clean.pdf");
+    execFileSync("uv", ["run", "--script",
+      fileURLToPath(new URL("./clean-pdf.py", import.meta.url)), pdf, clean]);
+    renameSync(clean, destination);
   } finally {
     rmSync(tmpDir, { recursive: true, force: true });
   }
